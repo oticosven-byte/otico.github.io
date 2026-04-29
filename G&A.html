@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guns & Ammunition Arsenal | JN Tactical Outdoor Supply</title>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Navbar underline hover effect from Index2.html */
+    .aim-strike-nav .nav-link {
+      position: relative;
+      transition: color 0.3s ease;
+    }
+
+    .aim-strike-nav .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-3));
+      transition: width 0.3s ease;
+    }
+
+    .aim-strike-nav .nav-link:hover::after,
+    .aim-strike-nav .nav-link.active::after {
+      width: 100%;
+    }
+
+    .aim-strike-nav.scrolled {
+      background: rgba(10, 13, 16, 0.98);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Gear card image hover zoom effect */
+    .gear-card-img-link {
+      display: block;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .gear-card img {
+      transition: transform 0.45s ease;
+    }
+
+    .gear-card:hover img {
+      transform: scale(1.08);
+    }
+
+    /* Image overlay on hover */
+    .gear-card-img-link::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(10, 13, 16, 0.15),
+        rgba(194, 109, 47, 0.55)
+      );
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+
+    .gear-card:hover .gear-card-img-link::after {
+      opacity: 1;
+    }
+
+    /* View overlay text */
+    .gear-card-img-link::before {
+      content: 'View Details';
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 12px 18px;
+      z-index: 2;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+
+    .gear-card:hover .gear-card-img-link::before {
+      opacity: 1;
+    }
+
+    /* Card link arrow animation */
+    .card-link i {
+      transition: transform 0.25s ease;
+    }
+
+    .card-link:hover i {
+      transform: translateX(4px);
+    }
+
+    /* Dark section background enhancement */
+    .dark-section {
+      background: var(--bg-soft);
+      padding: 80px 0;
+    }
+
+    .arsenal-kicker {
+      font-family: 'Oswald', sans-serif;
+      color: var(--accent-3);
+      font-size: 0.9rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    /* CART */
+    .cart-btn { position: relative; background: none; border: none; color: rgba(245,247,250,0.82); font-size: 1.3rem; cursor: pointer; padding: 6px 10px; transition: color 0.3s ease; }
+    .cart-btn:hover { color: var(--accent-3); }
+    .cart-badge { position: absolute; top: -2px; right: -2px; background: var(--accent); color: #fff; font-size: 0.65rem; font-weight: 700; width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+    .cart-sidebar { position: fixed; top: 0; right: -420px; width: 400px; max-width: 90vw; height: 100vh; background: rgba(10,13,16,0.98); backdrop-filter: blur(20px); border-left: 1px solid rgba(255,255,255,0.1); box-shadow: 0 32px 70px rgba(0,0,0,0.6); z-index: 1050; transition: right 0.35s ease; display: flex; flex-direction: column; }
+    .cart-sidebar.open { right: 0; }
+    .cart-header { display: flex; align-items: center; justify-content: space-between; padding: 24px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .cart-header h4 { font-family: 'Oswald', sans-serif; text-transform: uppercase; margin: 0; font-size: 1.3rem; }
+    .cart-close { background: none; border: none; color: #f5f7fa; font-size: 1.5rem; cursor: pointer; transition: color 0.2s; }
+    .cart-close:hover { color: var(--accent-3); }
+    .cart-items { flex: 1; overflow-y: auto; padding: 16px; }
+    .cart-item { display: flex; align-items: center; gap: 14px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 14px; margin-bottom: 12px; }
+    .cart-item img { width: 60px; height: 60px; object-fit: cover; border-radius: 10px; }
+    .cart-item-info { flex: 1; min-width: 0; }
+    .cart-item-info h6 { font-size: 0.95rem; margin: 0 0 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .cart-item-info p { color: var(--accent-3); font-weight: 700; margin: 0; font-size: 0.9rem; }
+    .cart-remove-btn { background: rgba(226,91,62,0.15); border: 1px solid rgba(226,91,62,0.3); color: #e25b3e; width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.2s; }
+    .cart-remove-btn:hover { background: rgba(226,91,62,0.3); }
+    .cart-footer { padding: 20px 24px; border-top: 1px solid rgba(255,255,255,0.1); }
+    .cart-total-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; font-size: 1.1rem; }
+    .cart-total-row span:last-child { font-weight: 700; color: var(--accent-3); }
+    .cart-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.6); backdrop-filter: blur(4px); z-index: 1040; opacity: 0; visibility: hidden; transition: all 0.3s ease; }
+    .cart-overlay.open { opacity: 1; visibility: visible; }
+    .btn-cart-action { width: 100%; padding: 14px; border-radius: 12px; font-weight: 700; border: none; cursor: pointer; transition: opacity 0.2s; background: linear-gradient(135deg, #c26d2f, #a85624); color: #fff; }
+    .btn-cart-action:hover { opacity: 0.85; }
+    .btn-add-list { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; padding: 8px 14px; border-radius: 999px; background: rgba(194,109,47,0.14); border: 1px solid rgba(194,109,47,0.22); color: #ffd9be; font-weight: 700; font-size: 0.8rem; text-transform: uppercase; cursor: pointer; transition: all 0.2s; }
+    .btn-add-list:hover { background: rgba(194,109,47,0.25); color: #fff; }
+    @media (max-width: 768px) { .cart-sidebar { width: 100%; max-width: 100vw; right: -100vw; } }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top aim-strike-nav">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="Index2.html">
+        <span class="brand-strike">JN GUNS &</span> Ammunition
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-center">
+          <li class="nav-item"><a class="nav-link" href="Index2.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link active" href="/G&A.html">Ammunitions</a></li>
+          <li class="nav-item"><a class="nav-link" href="/Tactical Gear 1.html">Accessories</a></li>
+          <li class="nav-item"><a class="nav-link" href="/Features.html">Features</a></li>
+          <li class="nav-item"><a class="nav-link" href="/Review.html">Reviews</a></li>
+          <li class="nav-item"><a class="nav-link" href="/Contact.html">Contact</a></li>
+          <li class="nav-item ms-lg-2">
+            <button class="cart-btn" onclick="toggleCart()" aria-label="View cart">
+              <i class="bi bi-cart3"></i>
+              <span class="cart-badge">0</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main style="padding-top: 100px;">
+    <!-- Guns Section -->
+    <section class="dark-section" id="guns">
+      <div class="container">
+        <div class="section-heading text-center reveal-up mx-auto" style="max-width: 700px;">
+  <span class="arsenal-kicker d-block text-center">Arsenal Platforms</span>
+  
+  <h2 class="section-title mb-4 text-center">
+    Ammunition
+  </h2>
+  
+  <p class="section-copy mb-5 text-center">
+    Precision-engineered cartridges for duty, defense, training, and sport shooting. 
+    Subject to all applicable laws and licensing.
+  </p>
+</div>
+        <div class="row g-4">
+          <div class="col-lg-3 col-md-6 reveal-up">
+            <article class="gear-card h-100">
+              <a href="Gun Sections/Cal 40.html" class="gear-card-img-link">
+                <img src="Gun Images/40 S&W.png" alt=".40 S&W">
+              </a>
+              <div class="gear-card-body">
+                <span class="card-badge">Handgun</span>
+                <h3>.40 S&W</h3>
+                <p>Balanced performance between capacity and stopping power for duty use.</p>
+                <a href="Gun Sections/Cal 40.html" class="card-link">View Details <i class="bi bi-arrow-right"></i></a>
+                <button class="btn-add-list" onclick="addToList('cal-40', '.40 S&W', 1200, 'Gun Images/40 S&W.png')"><i class="bi bi-plus-lg"></i> Add to List</button>
+              </div>
+            </article>
+          </div>
+          <div class="col-lg-3 col-md-6 reveal-up">
+            <article class="gear-card h-100">
+              <a href="/Gun Sections/Cal 45.html" class="gear-card-img-link">
+                <img src="Gun Images/45 ACP.png" alt=".45 ACP">
+              </a>
+              <div class="gear-card-body">
+                <span class="card-badge">Handgun</span>
+                <h3>.45 ACP</h3>
+                <p>Legendary stopping power with massive bullet diameter and weight.</p>
+                <a href="/Gun Sections/45 ACP.html" class="card-link">View Details <i class="bi bi-arrow-right"></i></a>
+                <button class="btn-add-list" onclick="addToList('cal-45', '.45 ACP', 1500, 'Gun Images/45 ACP.png')"><i class="bi bi-plus-lg"></i> Add to List</button>
+              </div>
+            </article>
+          </div>
+          <div class="col-lg-3 col-md-6 reveal-up">
+            <article class="gear-card h-100">
+              <a href="Gun Sections/22 LR.html" class="gear-card-img-link">
+                <img src="Gun Images/22 LR.png" alt=".22 LR">
+              </a>
+              <div class="gear-card-body">
+                <span class="card-badge">Rimfire</span>
+                <h3>.22 LR</h3>
+                <p>Low-recoil, affordable training and plinking round for all skill levels.</p>
+                <a href="Gun Sections/22 LR.html" class="card-link">View Details <i class="bi bi-arrow-right"></i></a>
+                <button class="btn-add-list" onclick="addToList('22-lr', '.22 LR', 800, 'Gun Images/22 LR.png')"><i class="bi bi-plus-lg"></i> Add to List</button>
+              </div>
+            </article>
+          </div>
+          <div class="col-lg-3 col-md-6 reveal-up">
+            <article class="gear-card h-100">
+              <a href="Gun Sections/Cal 380.html" class="gear-card-img-link">
+                <img src="Gun Images/380 ACP.png" alt=".380 ACP">
+              </a>
+              <div class="gear-card-body">
+                <span class="card-badge">Handgun</span>
+                <h3>.380 ACP</h3>
+                <p>Compact power for deep concealment and backup applications.</p>
+                <a href="Gun Sections/Cal 380.html" class="card-link">View Details <i class="bi bi-arrow-right"></i></a>
+                <button class="btn-add-list" onclick="addToList('cal-380', '.380 ACP', 1100, 'Gun Images/380 ACP.png')"><i class="bi bi-plus-lg"></i> Add to List</button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    
+
+
+    <section class="dark-section" id="ammo">
+      <div class="container">
+        <div class="section-heading text-center reveal-up">
+  
+        <div class="row g-4">
+          <div class="col-lg-3 col-md-6 reveal-up">
+            <article class="gear-card h-100">
+              <a href="Gun Sections/9mm Luger.html" class="gear-card-img-link">
+                <img src="Gun Images/9mm Luger.png" alt="9mm Luger">
+              </a>
+              <div class="gear-card-body">
+                <span class="card-badge">Handgun</span>
+                <h3>9mm Luger</h3>
+                <p>Global standard cartridge. Perfect recoil/capacity balance.</p>
+                <a href="Gun Sections/9mm Luger.html" class="card-link">View Details <i class="bi bi-arrow-right"></i></a>
+                <button class="btn-add-list" onclick="addToList('9mm-luger', '9mm Luger', 1000, 'Gun Images/9mm Luger.png')"><i class="bi bi-plus-lg"></i> Add to List</button>
+              </div>
+            </article>
+          </div>
+          <div class="col-lg-3 col-md-6 reveal-up">
+            <article class="gear-card h-100">
+              <a href="/Gun Sections/45 ACP.html" class="gear-card-img-link">
+                <img src="/Gun Images/500 S&W Magnum.png" alt="45 ACP">
+              </a>
+              <div class="gear-card-body">
+                <span class="card-badge">Handgun</span>
+                <h3>500 S7W Magnum</h3>
+                <p>Legendary stopping power in proven 1911 platform.</p>
+                <a href="/Gun Sections/45 ACP.html" class="card-link">View Details <i class="bi bi-arrow-right"></i></a>
+                <button class="btn-add-list" onclick="addToList('45-acp-box', '.45 ACP Box', 1500, 'Gun Images/45 ACP.png')"><i class="bi bi-plus-lg"></i> Add to List</button>
+              </div>
+            </article>
+          </div>
+          <div class="col-lg-3 col-md-6 reveal-up">
+            <article class="gear-card h-100">
+              <a href="Gun Sections/38 Special Ammunition.html" class="gear-card-img-link">
+                <img src="Gun Images/38 SPL.png" alt=".38 Special">
+              </a>
+              <div class="gear-card-body">
+                <span class="card-badge">Revolver</span>
+                <h3>.38 Special</h3>
+                <p>Classic low-recoil accuracy for revolver platforms.</p>
+                <a href="Gun Sections/38 Special Ammunition.html" class="card-link">View Details <i class="bi bi-arrow-right"></i></a>
+                <button class="btn-add-list" onclick="addToList('38-special', '.38 Special', 1300, 'Gun Images/38 SPL.png')"><i class="bi bi-plus-lg"></i> Add to List</button>
+              </div>
+            </article>
+          </div>
+          <div class="col-lg-3 col-md-6 reveal-up">
+            <article class="gear-card h-100">
+              <a href="Gun Sections/12 Gauge Ammunition.html" class="gear-card-img-link">
+                <img src="Gun Images/12 Gauge.png" alt="12 Gauge">
+              </a>
+              <div class="gear-card-body">
+                <span class="card-badge">Shotgun</span>
+                <h3>12 Gauge</h3>
+                <p>Ultimate versatility: birdshot, buckshot, slugs.</p>
+                <a href="Gun Sections/12 Gauge Ammunition.html" class="card-link">View Details <i class="bi bi-arrow-right"></i></a>
+                <button class="btn-add-list" onclick="addToList('12-gauge', '12 Gauge', 1600, 'Gun Images/12 Gauge.png')"><i class="bi bi-plus-lg"></i> Add to List</button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- CART OVERLAY -->
+  <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+
+  <!-- CART SIDEBAR -->
+  <div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+      <h4><i class="bi bi-cart3 me-2"></i>Your List</h4>
+      <button class="cart-close" onclick="toggleCart()"><i class="bi bi-x-lg"></i></button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <p style="color:#888; padding: 20px; text-align: center;">Your list is empty</p>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total-row">
+        <span>Total</span>
+        <span class="cart-total">₱ 0.00</span>
+      </div>
+      <button class="btn-cart-action" onclick="alert('Reserve feature coming soon!')">Reserve All Items</button>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="py-5" id="footer">
+    <div class="container">
+      <div class="row text-center text-white">
+        <div class="col-12">
+          <h5 class="mb-3">JN Guns & Ammunition</h5>
+          <p class="mb-4 opacity-75">Premium visual design for rugged outdoor branding</p>
+          <div class="d-flex justify-content-center gap-3 flex-wrap">
+            <a href="Index2.html" class="text-white text-decoration-none"><i class="bi bi-house fs-5"></i></a>
+            <a href="G&A.html" class="text-white text-decoration-none"><i class="bi bi-images fs-5"></i></a>
+            <a href="Features.html" class="text-white text-decoration-none"><i class="bi bi-grid fs-5"></i></a>
+            <a href="Contact.html" class="text-white text-decoration-none"><i class="bi bi-geo-alt fs-5"></i></a>
+          </div>
+          <div class="mt-4 pt-3 border-top border-secondary">
+            <small>&copy; 2026 AIM Strike. All rights reserved.</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // CART MANAGER
+    const CartManager = {
+      key: 'jnCart',
+      getItems() { try { return JSON.parse(localStorage.getItem(this.key)) || []; } catch { return []; } },
+      saveItems(items) { localStorage.setItem(this.key, JSON.stringify(items)); },
+      add(item) { const items = this.getItems(); const existing = items.find(i => i.id === item.id); if (existing) { existing.quantity += item.quantity || 1; } else { items.push({ ...item, quantity: item.quantity || 1 }); } this.saveItems(items); this.updateUI(); },
+      remove(id) { const items = this.getItems().filter(i => i.id !== id); this.saveItems(items); this.updateUI(); },
+      clear() { localStorage.removeItem(this.key); this.updateUI(); },
+      getCount() { return this.getItems().reduce((sum, item) => sum + (item.quantity || 1), 0); },
+      getTotal() { return this.getItems().reduce((sum, item) => sum + ((item.price || 0) * (item.quantity || 1)), 0); },
+      updateUI() { const badge = document.querySelector('.cart-badge'); if (badge) badge.textContent = this.getCount(); this.renderCart(); },
+      renderCart() { const container = document.getElementById('cartItems'); if (!container) return; const items = this.getItems(); if (items.length === 0) { container.innerHTML = '<p style="color:#888; padding: 20px; text-align: center;">Your list is empty</p>'; const totalEl = document.querySelector('.cart-total'); if (totalEl) totalEl.textContent = '₱ 0.00'; return; } container.innerHTML = items.map(item => `<div class="cart-item"><img src="${item.image || ''}" alt="${item.name}" onerror="this.src='/JN GUNS & Ammunition Image.png'"><div class="cart-item-info"><h6>${item.name}</h6><p>₱ ${(item.price || 0).toLocaleString()}.00 x ${item.quantity || 1}</p></div><button onclick="CartManager.remove('${item.id}')" class="cart-remove-btn" aria-label="Remove item"><i class="bi bi-trash"></i></button></div>`).join(''); const totalEl = document.querySelector('.cart-total'); if (totalEl) totalEl.textContent = '₱ ' + this.getTotal().toLocaleString() + '.00'; }
+    };
+    function toggleCart() { document.getElementById('cartSidebar').classList.toggle('open'); document.getElementById('cartOverlay').classList.toggle('open'); }
+    function addToList(id, name, price, image) { CartManager.add({ id, name, price, image }); }
+    CartManager.updateUI();
+
+    // Reveal animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('show');
+      });
+    });
+    document.querySelectorAll('.reveal-up').forEach(el => observer.observe(el));
+
+    // Navbar scroll effect
+    window.addEventListener('scroll', () => {
+      const nav = document.querySelector('.aim-strike-nav');
+      if (window.pageYOffset > 40) {
+        nav.classList.add('scrolled');
+      } else {
+        nav.classList.remove('scrolled');
+      }
+    });
+  </script>
+</body>
+</html>
+
